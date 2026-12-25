@@ -1,0 +1,3 @@
+import Link from 'next/link'; import ProjectsCarousel from '../components/ProjectsCarousel';
+export const metadata={title:'Projects | Sommayadeep Saha',description:'Engineering projects by Sommayadeep Saha across full-stack development, AI/ML and blockchain.'};
+export default function ProjectsPage(){return <main className="wrap directory"><Link className="brand" href="/">Sommayadeep Saha</Link><div className="sectionhead"><span className="eyebrow">PROJECT DIRECTORY</span><Link className="mono" href="/">Back home ↗</Link></div><h1>Engineering projects</h1><p className="lede">A live directory of public work from GitHub. Browse source, deployments and implementation evidence.</p><ProjectsCarousel/></main>}
