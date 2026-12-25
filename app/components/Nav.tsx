@@ -19,20 +19,27 @@ export default function Nav() {
     const update = () =>
       mark(
         path === "/"
-          ? items
-              .filter(
-                (i) =>
-                  (document
-                    .getElementById(i.toLowerCase())
-                    ?.getBoundingClientRect().top ?? Infinity) < 120,
-              )
-              .at(-1)
-              ?.toLowerCase() || ""
+          ? window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 2
+            ? "contact"
+            : items
+                .filter(
+                  (i) =>
+                    (document
+                      .getElementById(i.toLowerCase())
+                      ?.getBoundingClientRect().top ?? Infinity) < 120,
+                )
+                .at(-1)
+                ?.toLowerCase() || ""
           : path.split("/")[1],
       );
     update();
     window.addEventListener("scroll", update);
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [path]);
   return (
     <header

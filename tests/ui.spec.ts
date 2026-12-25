@@ -81,7 +81,9 @@ test("controls", async ({ page }) => {
   await page.locator("header").getByText("Hire Me").click();
   await expect(page).toHaveURL(/#contact/);
   await page.getByText("Send enquiry").click();
-  await expect(page.getByRole("status")).toContainText("Check");
+  await expect(page.locator("#contact").getByRole("status")).toContainText(
+    "Check",
+  );
   await page.goto("/projects");
   await page.getByRole("searchbox").fill("roleyukti");
   await expect(page.locator("article")).toHaveCount(1);

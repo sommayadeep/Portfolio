@@ -88,65 +88,90 @@ export default async function Home() {
           }),
         }}
       />
-      <div className="hero">
-        <div>
-          <small className="available">
-            {profile.availability || "Open to software engineering internships"}
-          </small>
-          <h1>Sommayadeep Saha</h1>
-          <h2>Software Developer &amp; AI/ML Engineer</h2>
-          <p>
-            I build full-stack software and applied AI tools, from a coffee
-            storefront with integrated payments to a résumé editor that matches
-            GitHub projects to jobs.
-          </p>
-          <p>B.Tech CSE (AI &amp; ML) · SRM University AP · Class of 2028</p>
-          <div className="actions">
-            <a className="button primary" href="#contact">
-              Hire Me ↗
-            </a>
-            <a className="button" href="/resume?download">
-              <Download size={16} />
-              Download Resume
-            </a>
-            <a href="#projects">
-              Explore Projects <ArrowDown size={14} />
-            </a>
+      <section className="intro" aria-label="Introduction">
+        <div className="hero">
+          <div>
+            <small className="available">
+              {profile.availability ||
+                "Open to software engineering internships"}
+            </small>
+            <h1>Sommayadeep Saha</h1>
+            <h2>Software Developer &amp; AI/ML Engineer</h2>
+            <p>
+              I build full-stack applications and intelligent software systems,
+              combining practical engineering, applied artificial intelligence
+              and experience delivering real-world products.
+            </p>
+            <p>B.Tech CSE (AI &amp; ML) · SRM University AP · Class of 2028</p>
+            <div className="actions">
+              <a className="button primary" href="#contact">
+                Hire Me ↗
+              </a>
+              <a className="button" href="/resume?download">
+                <Download size={16} />
+                Download Resume
+              </a>
+              <a className="button soft" href="#projects">
+                Explore Projects <ArrowDown size={14} />
+              </a>
+            </div>
+            <div className="actions social">
+              <a
+                href={owner}
+                className="button"
+                title="GitHub"
+                aria-label="GitHub"
+              >
+                <FaGithub />
+              </a>
+              <a
+                href={linkedin}
+                className="button"
+                title="LinkedIn"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href={email}
+                className="button"
+                title="Email"
+                aria-label="Email"
+              >
+                <Mail size={21} />
+              </a>
+            </div>
           </div>
-          <div className="actions social">
-            <a href={owner} aria-label="GitHub">
-              <FaGithub />
-            </a>
-            <a href={linkedin} aria-label="LinkedIn">
-              <FaLinkedin />
-            </a>
-            <a href={email} aria-label="Email">
-              <Mail size={21} />
-            </a>
-          </div>
+          <Image
+            src="/portrait.webp"
+            unoptimized
+            width={340}
+            height={340}
+            preload
+            alt="Illustrated portrait of Sommayadeep Saha"
+          />
         </div>
-        <Image
-          src="/portrait.webp"
-          unoptimized
-          width={340}
-          height={340}
-          preload
-          alt="Illustrated portrait of Sommayadeep Saha"
-        />
-      </div>
-      <div className="stats">
-        {[
-          ["2028", "Expected graduation"],
-          [cgpa + "/10", "CGPA · Semester 4"],
-          [roles.length, "Completed internships"],
-          [at ? projects.length : "—", "Eligible public repositories"],
-        ].map(([v, k]) => (
-          <div key={k}>
-            <strong>{v}</strong>
-            {k}
-          </div>
-        ))}
-      </div>
+        <div className="stats">
+          {[
+            ["2028", "Expected graduation"],
+            [cgpa + "/10", "CGPA · Semester 4"],
+            [roles.length, "Completed internships"],
+            [at ? projects.length : "—", "Eligible public repositories"],
+          ].map(([v, k]) => (
+            <div key={k}>
+              <strong>{v}</strong>
+              {k}
+            </div>
+          ))}
+        </div>
+        <a
+          className="scroll-cue"
+          href="#experience"
+          aria-label="Scroll to experience"
+        >
+          <ArrowDown size={18} />
+        </a>
+      </section>
       <section id="experience">
         <h2>Experience</h2>
         {roles.map(([name, title, date, repo, ...bullets]) => (
@@ -156,7 +181,10 @@ export default async function Home() {
               <h3>{name}</h3>
               {title}
               <p>
-                <a href={owner + "/" + repo}>Project source ↗</a>
+                <a className="button" href={owner + "/" + repo}>
+                  <FaGithub />
+                  Project Source
+                </a>
               </p>
             </div>
             <ul>
@@ -170,7 +198,9 @@ export default async function Home() {
       <section id="projects">
         <div className="heading">
           <h2>Featured work</h2>
-          <Link href="/projects">View all projects →</Link>
+          <Link className="button soft" href="/projects">
+            View all projects →
+          </Link>
         </div>
         <div className="grid featured">
           {featured.map((p) => (
@@ -179,6 +209,23 @@ export default async function Home() {
         </div>
       </section>
       <AllProjectsSlider projects={projects} updatedAt={at} failed={failed} />
+      <section className="split">
+        <div>
+          <h2>GitHub activity</h2>
+          {failed && <p>GitHub unavailable. Showing saved work.</p>}
+          {at && <small>Synced {new Date(at).toUTCString()}</small>}
+        </div>
+        <div>
+          {at &&
+            projects.slice(0, 4).map((p) => (
+              <a className="row" key={p.repo} href={p.url}>
+                <b>{p.title}</b>
+                {p.language} · ★ {p.stars} · {p.updated.slice(0, 10)}
+              </a>
+            ))}
+          <a href={owner}>GitHub profile ↗</a>
+        </div>
+      </section>
       <section className="split">
         <h2>Technical specialisations</h2>
         <div>
@@ -260,23 +307,6 @@ export default async function Home() {
           <p>
             <a href="/resume">View résumé ↗</a>
           </p>
-        </div>
-      </section>
-      <section className="split">
-        <div>
-          <h2>GitHub activity</h2>
-          {failed && <p>GitHub unavailable. Showing saved work.</p>}
-          {at && <small>Synced {new Date(at).toUTCString()}</small>}
-        </div>
-        <div>
-          {at &&
-            projects.slice(0, 4).map((p) => (
-              <a className="row" key={p.repo} href={p.url}>
-                <b>{p.title}</b>
-                {p.language} · ★ {p.stars} · {p.updated.slice(0, 10)}
-              </a>
-            ))}
-          <a href={owner}>GitHub profile ↗</a>
         </div>
       </section>
       <section className="split" id="education">
