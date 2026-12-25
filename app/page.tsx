@@ -8,6 +8,7 @@ import { catalog } from "../lib/github";
 import { publicSettings } from "../lib/db";
 import Card from "./components/Card";
 import ContactForm from "./components/ContactForm";
+import AllProjectsSlider from "./components/AllProjectsSlider";
 export const dynamic = "force-dynamic";
 const roles = [
   [
@@ -177,6 +178,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      <AllProjectsSlider projects={projects} updatedAt={at} failed={failed} />
       <section className="split">
         <h2>Technical specialisations</h2>
         <div>

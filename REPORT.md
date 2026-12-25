@@ -27,6 +27,10 @@ The supplied one-page public/sommayadeep-CV.pdf supports the two internship titl
 
 ## Release gates
 
+## Homepage slider refinement
+
+The homepage now renders `AllProjectsSlider` from the same `catalog()` data used by `/projects`. The local API returned 32 eligible repositories and the browser test confirmed all 32 cards render. The slider uses CSS scroll snapping, touch and trackpad scrolling, keyboard left and right navigation, disabled boundary controls, responsive card counts and a live sync timestamp. No autoplay or second GitHub fetch was introduced.
+
 1. Rotate previously disclosed GitHub, Supabase secret and Resend credentials in the provider consoles before release. Keep secrets outside Git. Configure .env.example names in a separate preview environment. Set NEXT_PUBLIC_SITE_URL to https://deepsaha.vercel.app for the intended canonical domain. The local test command explicitly set it because the prior local setting referenced the old domain. Rebuild after public variable changes.
 2. Use a dedicated Supabase project. Run supabase/migrations/001_portfolio.sql once in SQL Editor. Tables deny browser access. The server uses the secret key for writes and the publishable key for Supabase Auth. In Authentication enable email/password, disable public registration and create one confirmed password user matching ADMIN_EMAIL. Set a strong unique password and enable auth rate limits. Visit /login then /admin. Verify a second account is denied. Review all records and overrides before launch. Upload PDFs below 2 MB. Older versions remain private in the table, the bundled original remains public. Establish retention and backup rules for recruiter data.
 3. Create a real Turnstile widget for the exact preview and production hostnames including deepsaha.vercel.app. Set the matching site and secret keys. Dummy keys are rejected in production. Verify contact action, hostname and expiration in preview. Use Vercel's trusted forwarding headers. Direct self-hosting requires a trusted proxy that replaces client IP headers.

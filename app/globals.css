@@ -251,6 +251,7 @@ li {
   justify-content: space-between;
   margin-bottom: 24px;
 }
+.all-projects{border-top:var(--line);padding:var(--gap) 0}.all-projects .heading p{margin:4px 0 0;color:var(--muted);font-size:14px}.slider-actions{display:flex;align-items:center;gap:8px}.slider-actions button{min-height:44px;padding:0 12px}.slider-actions button:disabled{opacity:.35;cursor:not-allowed}.slider-viewport{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 2px 18px;overscroll-behavior-inline:contain}.slider-viewport:focus-visible{outline:3px solid #2760b2;outline-offset:4px}.slider-item{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}.slider-item .card{height:100%}.slider-progress{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}@media(max-width:1279px){.slider-item{flex-basis:calc((100% - 32px)/3)}}@media(max-width:1023px){.slider-item{flex-basis:calc((100% - 16px)/2)}}@media(max-width:680px){.all-projects .heading{align-items:flex-start}.slider-actions{flex-wrap:wrap}.slider-item{flex-basis:calc(88%)}.slider-viewport{scroll-snap-type:x mandatory}}
 .heading h2,
 .split h2 {
   margin: 0;

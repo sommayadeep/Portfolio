@@ -1,5 +1,13 @@
 # Local acceptance record
 
+## Final homepage project slider refinement
+
+- Tested — Homepage slider renders every eligible repository from the shared `catalog()` source.
+- Tested — Repository count and sync time are rendered from API data.
+- Tested — Arrow controls, boundary disabled state, keyboard navigation and responsive containment.
+- Tested — Slider test passed against the production build with 32 repositories.
+- Implemented — View All Projects action links to the searchable directory.
+
 The 31 acceptance criteria in section 43 are the counting unit. All started Pending. All 31 have code or documentation, 27 are Tested locally and 4 are Blocked for hosted verification. Nested requirements inherit their section status unless noted in the report. Tests cover sampled workflows, not every possible interaction. See REPORT.md for evidence.
 
 Blocked sections 3, 27–30 and 43 share four dependencies. Configure the production Turnstile pair and hostname, apply the SQL migration in a test Supabase project, provision the confirmed admin and verify Resend with one controlled message. No remote changes were authorised. Rate limiting was tested using local PostgreSQL. Unverified ETHGlobal participation and unavailable TrustOra public deployment are omitted. Experience and About remain homepage sections.
