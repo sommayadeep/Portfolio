@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { Project } from "../../lib/studies";
-import Card from "./Card";
+import RepositoryCard from "./RepositoryCard";
 const initial = {
   q: "",
   category: "",
@@ -75,9 +75,9 @@ export default function Directory({ rows }: { rows: Project[] }) {
           ? results.length + " projects"
           : "No matches. Try clearing filters."}
       </p>
-      <div className="grid">
+      <div className="grid repository-grid">
         {results.map((p) => (
-          <Card p={p} key={p.repo} />
+          <RepositoryCard project={p} key={p.repo} />
         ))}
       </div>
     </>
