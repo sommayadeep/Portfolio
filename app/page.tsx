@@ -1,5 +1,308 @@
-import ProjectsCarousel from './components/ProjectsCarousel';
-import ContactForm from './components/ContactForm';
-import {ArrowUpRight, ExternalLink, Mail, Download} from 'lucide-react';
-const projects: [string,string,string[],string|null,string][]=[['RoleYukti','Automated resume tailoring platform for role-specific applications.',['Next.js','TypeScript','Supabase','LLM'],'https://roleyukti.vercel.app/','https://github.com/sommayadeep/RoleYukti'],['TrustOra','AI and blockchain escrow platform for secure collaboration.',['Solidity','React','Arc','USDC'],null,'https://github.com/sommayadeep/TrustOra'],['ASTRA','Agentic AI productivity operating system for research, coding and task automation.',['Next.js','Ollama','LLM','Agents'],'https://astra-powered-by-aipos.vercel.app/','https://github.com/sommayadeep/ASTRA-powered-by-AIPOS'],['BookLens','AI document intelligence platform for extracting useful context from books.',['AI/ML','Next.js','RAG'],'https://booklens-eta.vercel.app/','https://github.com/sommayadeep/booklens'],['CertiTrust','Blockchain certificate verification with tamper-evident records.',['Blockchain','React','Web3'],'https://certi-trustz.vercel.app/','https://github.com/sommayadeep/Certi-Trust'],['Purple Beans','Production e-commerce platform built for a live client during internship.',['Next.js','Supabase','Prisma'],'https://purple-beans.vercel.app/','https://github.com/sommayadeep/Purple-Beans']];
-export default function Home(){return <><header className="wrap nav"><a className="brand" href="#top">Sommayadeep Saha</a><nav className="navlinks"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#about">About</a></nav><a className="hire" href="mailto:sommayadeepsaha@gmail.com">Hire me</a></header><main id="top" className="wrap"><section className="hero"><div><div className="eyebrow">Software developer · AI/ML engineer</div><h1>Sommayadeep Saha</h1><div className="hero-role">Software Developer <span>·</span> AI/ML Engineer</div><p className="lede">I build intelligent software systems and full-stack applications, with hands-on experience developing real-world products using modern engineering practices and applied AI.</p><div className="availability"><span className="dot"/>Open to software engineering internships</div><div className="actions"><a className="button primary" href="#contact">Hire Me <ArrowUpRight size={16}/></a><a className="button" href="/resume">Download résumé <Download size={15}/></a><a className="explore-link" href="#projects">Explore projects ↓</a></div><div className="actions"><a href="https://github.com/sommayadeep" aria-label="GitHub"><ExternalLink size={18}/></a><a href="https://www.linkedin.com/in/sommayadeep-saha/" aria-label="LinkedIn"><ExternalLink size={18}/></a><a href="mailto:sommayadeepsaha@gmail.com" aria-label="Email"><Mail size={18}/></a></div></div><div className="portrait" aria-label="Sommayadeep Saha monogram portrait"/></section><section className="stats"><div className="stat"><strong>2028</strong><small>Expected graduation</small></div><div className="stat"><strong>8.8/10</strong><small>Current CGPA</small></div><div className="stat"><strong>2</strong><small>Verified internships</small></div><div className="stat"><strong>32+</strong><small>Public repositories</small></div></section><section className="section" id="experience"><div className="sectionhead"><span className="eyebrow">01 / experience</span><span className="mono">Selected roles</span></div><div className="timeline"><div className="mono">Jun — Jul 2026</div><div><h3>Software Development Intern · Purple Beans Agro Industries</h3><p>Built and shipped a full-stack e-commerce platform for a live client using Next.js, Supabase and Prisma. Integrated Razorpay payments, inventory and order tracking.</p></div></div><div className="timeline"><div className="mono">Feb — Mar 2026</div><div><h3>Intern · UniConverge Pvt Ltd</h3><p>Developed a Java-based banking management system with object-oriented design, data processing fundamentals and documented workflows.</p></div></div></section><section className="section" id="projects"><div className="sectionhead"><span className="eyebrow">02 / selected work</span><a className="mono" href="https://github.com/sommayadeep">View all on GitHub ↗</a></div><div className="grid">{projects.map(([name,desc,tags,demo,github])=><article className="card" key={name}><span className="mono">{name}</span><h3>{name} <ExternalLink size={14}/></h3><p>{desc}</p><div className="tags">{tags.map(t=><span className="tag" key={t}>{t}</span>)}</div><div className="project-actions">{demo&&<a className="button primary" href={demo} target="_blank" rel="noreferrer">Live demo ↗</a>}<a className="button" href={github} target="_blank" rel="noreferrer">GitHub ↗</a></div></article>)}</div></section><section className="section" id="specialisations"><div className="sectionhead"><span className="eyebrow">03 / specialisations</span></div><div className="specialisation-grid"><article><span className="mono">01</span><h3>Software engineering</h3><p>Application architecture, API development, database design, authentication, testing and maintainable code.</p><a href="#projects">See RoleYukti and MiniOS →</a></article><article><span className="mono">02</span><h3>Full-stack development</h3><p>Responsive product interfaces, backend services, data integration and production deployment.</p><a href="#projects">See Purple Beans and JobEase →</a></article><article><span className="mono">03</span><h3>Applied AI and ML</h3><p>LLM integration, RAG, intelligent automation, machine-learning pipelines and model evaluation.</p><a href="#projects">See ASTRA and BookLens →</a></article><article><span className="mono">04</span><h3>Blockchain and Web3</h3><p>Blockchain-based verification, smart contracts and escrow concepts grounded in project work.</p><a href="#projects">See CertiTrust and TrustOra →</a></article></div></section><section className="section" id="approach"><div className="sectionhead"><span className="eyebrow">04 / engineering approach</span></div><div className="approach-grid"><div><span className="mono">01</span><h3>Understand</h3><p>Clarify the user problem, constraints and evidence before choosing a solution.</p></div><div><span className="mono">02</span><h3>Design</h3><p>Choose a simple architecture that keeps interfaces, data and failure modes visible.</p></div><div><span className="mono">03</span><h3>Build and test</h3><p>Implement in small steps, validate behaviour and protect important flows with tests.</p></div><div><span className="mono">04</span><h3>Deploy and improve</h3><p>Ship usable software, observe the result and iterate from real feedback.</p></div></div></section><section className="section" id="skills"><div className="sectionhead"><span className="eyebrow">05 / toolkit</span></div><div className="skills">{['TypeScript','JavaScript','Python','C++','Java','React','Next.js','Node.js','PostgreSQL','MongoDB','Supabase','Machine Learning','LLM integration','RAG','Git / GitHub'].map(s=><span className="skill" key={s}>{s}</span>)}</div></section><section className="section" id="education"><div className="sectionhead"><span className="eyebrow">06 / education</span></div><div className="timeline"><div className="mono">2024 — 2028</div><div><h3>SRM University AP · B.Tech Computer Science & Engineering (AI/ML)</h3><p>Amaravati, Andhra Pradesh · Current CGPA 8.8/10</p></div></div></section><section className="section" id="about"><div className="sectionhead"><span className="eyebrow">07 / about</span></div><h2>Curious by default.</h2><p className="lede">I’m a Computer Science and Engineering student specialising in AI/ML at SRM University AP. I care about the space where strong product thinking, dependable engineering and practical AI meet.</p></section><ProjectsCarousel/><ContactForm/></main><footer className="wrap footer"><span>© {new Date().getFullYear()} Sommayadeep Saha</span><span>Agartala, India · <a href="mailto:sommayadeepsaha@gmail.com">sommayadeepsaha@gmail.com</a></span></footer></>}
+import Image from "next/image";
+import Link from "next/link";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Download, Mail, ArrowDown } from "lucide-react";
+import { base, email, linkedin } from "../lib/seo";
+import { owner, studies } from "../lib/studies";
+import { catalog } from "../lib/github";
+import { publicSettings } from "../lib/db";
+import Card from "./components/Card";
+import ContactForm from "./components/ContactForm";
+export const dynamic = "force-dynamic";
+const roles = [
+  [
+    "Purple Beans Agro Industries",
+    "Software Development Intern",
+    "Jun – Jul 2026",
+    "Purple-Beans",
+    "Shipped a Next.js coffee storefront backed by Supabase for a client.",
+    "Integrated Razorpay checkout and implemented order and inventory tracking.",
+    "Resolved production build issues and refined the storefront interactions with GSAP.",
+  ],
+  [
+    "UniConverge Pvt Ltd",
+    "Intern",
+    "Feb – Mar 2026",
+    "upskillcampus",
+    "Built a Java banking system with account objects and account-number lookups.",
+    "Implemented deposits, withdrawals and balance checks with guards for insufficient funds and invalid amounts.",
+    "Documented transaction workflows and practised data processing.",
+  ],
+];
+const skills = [
+  ["Languages", "C, C++, Java, Python, JavaScript, TypeScript", "/resume"],
+  ["Frontend", "React, Next.js, GSAP", "/projects/purple-beans"],
+  ["Backend", "Node.js, FastAPI, Django REST", "/projects/booklens"],
+  [
+    "Storage",
+    "PostgreSQL, Supabase, MongoDB, SQLite, ChromaDB",
+    "/projects/roleyukti",
+  ],
+  [
+    "Applied AI",
+    "Retrieval, agents, scikit-learn, Pandas, model evaluation",
+    "/research",
+  ],
+  [
+    "Blockchain",
+    "Solidity, smart contracts, Arc Testnet",
+    "/projects/trustora",
+  ],
+  [
+    "Tools",
+    "Git, GitHub, Vercel, regression testing",
+    owner + "/RoleYukti/tree/HEAD/tests",
+  ],
+];
+export default async function Home() {
+  const [{ projects, at, failed }, profile] = await Promise.all([
+    catalog(),
+    publicSettings(),
+  ]);
+  const cgpa = profile.cgpa ?? 8.8;
+  const featured = projects
+    .filter((p) => p.featured)
+    .sort(
+      (a, b) =>
+        studies.findIndex((s) => s.slug === a.slug) -
+        studies.findIndex((s) => s.slug === b.slug),
+    );
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Person",
+                name: "Sommayadeep Saha",
+                jobTitle: "Software Developer & AI/ML Engineer",
+                url: base,
+                sameAs: [owner, linkedin],
+              },
+              { "@type": "WebSite", name: "Sommayadeep Saha", url: base },
+            ],
+          }),
+        }}
+      />
+      <div className="hero">
+        <div>
+          <small className="available">
+            {profile.availability || "Open to software engineering internships"}
+          </small>
+          <h1>Sommayadeep Saha</h1>
+          <h2>Software Developer &amp; AI/ML Engineer</h2>
+          <p>
+            I build full-stack software and applied AI tools, from a coffee
+            storefront with integrated payments to a résumé editor that matches
+            GitHub projects to jobs.
+          </p>
+          <p>B.Tech CSE (AI &amp; ML) · SRM University AP · Class of 2028</p>
+          <div className="actions">
+            <a className="button primary" href="#contact">
+              Hire Me ↗
+            </a>
+            <a className="button" href="/resume?download">
+              <Download size={16} />
+              Download Resume
+            </a>
+            <a href="#projects">
+              Explore Projects <ArrowDown size={14} />
+            </a>
+          </div>
+          <div className="actions social">
+            <a href={owner} aria-label="GitHub">
+              <FaGithub />
+            </a>
+            <a href={linkedin} aria-label="LinkedIn">
+              <FaLinkedin />
+            </a>
+            <a href={email} aria-label="Email">
+              <Mail size={21} />
+            </a>
+          </div>
+        </div>
+        <Image
+          src="/portrait.webp"
+          unoptimized
+          width={340}
+          height={340}
+          preload
+          alt="Illustrated portrait of Sommayadeep Saha"
+        />
+      </div>
+      <div className="stats">
+        {[
+          ["2028", "Expected graduation"],
+          [cgpa + "/10", "CGPA · Semester 4"],
+          [roles.length, "Completed internships"],
+          [at ? projects.length : "—", "Eligible public repositories"],
+        ].map(([v, k]) => (
+          <div key={k}>
+            <strong>{v}</strong>
+            {k}
+          </div>
+        ))}
+      </div>
+      <section id="experience">
+        <h2>Experience</h2>
+        {roles.map(([name, title, date, repo, ...bullets]) => (
+          <article className="split job" key={name}>
+            <div>
+              <small>{date}</small>
+              <h3>{name}</h3>
+              {title}
+              <p>
+                <a href={owner + "/" + repo}>Project source ↗</a>
+              </p>
+            </div>
+            <ul>
+              {bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </section>
+      <section id="projects">
+        <div className="heading">
+          <h2>Featured work</h2>
+          <Link href="/projects">View all projects →</Link>
+        </div>
+        <div className="grid featured">
+          {featured.map((p) => (
+            <Card p={p} key={p.repo} />
+          ))}
+        </div>
+      </section>
+      <section className="split">
+        <h2>Technical specialisations</h2>
+        <div>
+          {[
+            [
+              "Software engineering",
+              "Separate technical coverage from eligibility",
+              "roleyukti",
+            ],
+            [
+              "Full-stack development",
+              "Connect checkout to fulfilment",
+              "purple-beans",
+            ],
+            ["Applied AI", "Retrieve passages for cited answers", "booklens"],
+            ["Blockchain", "Bind submitted work to a milestone", "trustora"],
+          ].map(([k, v, s]) => (
+            <Link
+              className="row"
+              href={
+                projects.some((p) => p.slug === s)
+                  ? "/projects/" + s
+                  : "/projects"
+              }
+              key={s}
+            >
+              <b>{k}</b>
+              {v} →
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="split" id="research">
+        <div>
+          <h2>Applied ML research</h2>
+          <Link href="/research">Read the experiments →</Link>
+        </div>
+        <div>
+          <h3>When a better score signals leakage</h3>
+          <p>
+            I compared feature selection inside and outside training folds
+            across 15 splits. ID3 showed its largest increase with mutual
+            information.
+          </p>
+          <h3>Predicting engine life</h3>
+          <p>
+            On NASA’s FD004 subset, boosting reduced squared error while mean
+            absolute error increased. I compared both metrics to understand that
+            trade-off.
+          </p>
+        </div>
+      </section>
+      <section className="split" id="skills">
+        <h2>Technical skills</h2>
+        <div>
+          {skills.map(([k, v, u]) => (
+            <a
+              className="row"
+              key={k}
+              href={
+                u.startsWith("/projects/") &&
+                !projects.some((p) => u === "/projects/" + p.slug)
+                  ? "/projects"
+                  : u
+              }
+            >
+              <b>{k}</b>
+              {v} ↗
+            </a>
+          ))}
+        </div>
+      </section>
+      <section className="split">
+        <h2>Achievements</h2>
+        <div>
+          Fourth place · SRM University AP Blockchain Hackathon
+          <br />
+          MongoDB Certified Associate Developer
+          <p>
+            <a href="/resume">View résumé ↗</a>
+          </p>
+        </div>
+      </section>
+      <section className="split">
+        <div>
+          <h2>GitHub activity</h2>
+          {failed && <p>GitHub unavailable. Showing saved work.</p>}
+          {at && <small>Synced {new Date(at).toUTCString()}</small>}
+        </div>
+        <div>
+          {at &&
+            projects.slice(0, 4).map((p) => (
+              <a className="row" key={p.repo} href={p.url}>
+                <b>{p.title}</b>
+                {p.language} · ★ {p.stars} · {p.updated.slice(0, 10)}
+              </a>
+            ))}
+          <a href={owner}>GitHub profile ↗</a>
+        </div>
+      </section>
+      <section className="split" id="education">
+        <h2>Education</h2>
+        <div>
+          <h3>SRM University AP · 2024–2028</h3>B.Tech Computer Science and
+          Engineering · Artificial Intelligence &amp; Machine Learning
+          <p>
+            CGPA {cgpa}/10 · Data structures and algorithms, object-oriented
+            programming, database systems and machine learning.
+          </p>
+        </div>
+      </section>
+      <section className="split" id="about">
+        <h2>About me</h2>
+        <p>
+          {profile.bio ||
+            "I study computer science at SRM University AP. Building a shop taught me to look beyond the checkout screen to the orders staff need to manage. I bring the same attention to AI tools, where I want readers to see the evidence behind an answer. I’m looking for a software engineering internship where I can work on reliable products and learn from the people who use them."}
+        </p>
+      </section>
+      <section className="split" id="contact">
+        <div>
+          <h2>Start a conversation</h2>
+          <p>Share the role and the problem your team is solving.</p>
+          <a href={email}>sommayadeepsaha@gmail.com</a>
+        </div>
+        <ContactForm />
+      </section>
+    </>
+  );
+}

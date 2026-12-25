@@ -1,0 +1,75 @@
+Local changes relative to 15efe53
+ M .env.example
+ M .gitignore
+ D app/._api
+ D app/._components
+ D app/._layout.tsx
+ D app/._page.tsx
+ D app/._resume
+ D app/._robots.ts
+ D app/._sitemap.ts
+ D app/api/._contact
+ D app/api/._github
+ D app/api/contact/._route.ts
+ M app/api/contact/route.ts
+ D app/api/github/._route.ts
+ M app/api/github/route.ts
+ D app/components/._ContactForm.tsx
+ D app/components/._ProjectsCarousel.tsx
+ M app/components/ContactForm.tsx
+ D app/components/ProjectsCarousel.tsx
+ M app/globals.css
+ M app/layout.tsx
+ M app/page.tsx
+ M app/projects/page.tsx
+ D app/resume/._route.ts
+ M app/resume/route.ts
+ M app/robots.ts
+ M app/sitemap.ts
+ M next.config.ts
+ M package-lock.json
+ M package.json
+ D public/._avatar-of-me.png
+ D public/._robots.txt
+ D public/._sitemap.xml
+ D public/._sommayadeep-CV.pdf
+ D public/robots.txt
+ D public/sitemap.xml
+?? PORTFOLIO_UPGRADE_CHECKLIST.md
+?? REPORT.md
+?? app/admin/page.tsx
+?? app/components/Card.tsx
+?? app/components/Directory.tsx
+?? app/components/Nav.tsx
+?? app/contact/page.tsx
+?? app/icon.svg
+?? app/login/page.tsx
+?? app/projects/[slug]/page.tsx
+?? app/projects/loading.tsx
+?? app/research/page.tsx
+?? eslint.config.mjs
+?? lib/auth.ts
+?? lib/db.ts
+?? lib/form.ts
+?? lib/github.ts
+?? lib/seo.ts
+?? lib/studies.ts
+?? playwright.config.ts
+?? public/astra-powered-by-aipos.webp
+?? public/booklens-eta.webp
+?? public/certi-trustz.webp
+?? public/portrait.webp
+?? public/purple-beans.webp
+?? public/roleyukti.webp
+?? public/trustora.webp
+?? reports/before.webp
+?? reports/home-1440.png
+?? reports/home-390.png
+?? supabase/migrations/001_portfolio.sql
+?? tests/admin.spec.ts
+?? tests/api.test.ts
+?? tests/evidence.spec.ts
+?? tests/links.mjs
+?? tests/mock.mjs
+?? tests/ui.spec.ts
+?? reports/files.txt

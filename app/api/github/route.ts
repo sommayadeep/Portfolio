@@ -1,3 +1,18 @@
-import {NextResponse} from 'next/server';
-export const dynamic='force-dynamic'; export const revalidate=0;
-export async function GET(){const username=process.env.GITHUB_USERNAME?.trim()||'sommayadeep';const token=process.env.GITHUB_TOKEN?.trim();const headers:HeadersInit={Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};if(token)headers.Authorization=`Bearer ${token}`;const repos:any[]=[];try{for(let page=1;page<=10;page++){const response=await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&page=${page}&sort=updated&direction=desc&type=owner`,{headers,cache:'no-store'});if(!response.ok)return NextResponse.json({repositories:[],error:'GitHub request failed',status:response.status,authenticated:Boolean(token)},{status:502,headers:{'Cache-Control':'no-store'}});const batch=await response.json();repos.push(...batch);if(batch.length<100)break}const repositories=repos.filter(r=>r.visibility!=='private'&&!r.fork&&!r.archived&&!(r.topics||[]).includes('portfolio-hidden')).map(r=>({name:r.name,description:r.description,url:r.html_url,homepage:r.homepage,language:r.language,stars:r.stargazers_count,updated:r.updated_at,topics:r.topics||[]}));return NextResponse.json({repositories,updatedAt:new Date().toISOString(),source:'github'},{headers:{'Cache-Control':'no-store'}})}catch{return NextResponse.json({repositories:[],error:'GitHub unavailable'},{status:503,headers:{'Cache-Control':'no-store'}})}}
+import { catalog } from "../../../lib/github";
+export const dynamic = "force-dynamic";
+export async function GET() {
+  const { projects, at, failed } = await catalog();
+  return Response.json(
+    {
+      repositories: projects.map((p) => ({
+        ...p,
+        name: p.repo,
+        homepage: p.demo,
+        topics: p.stack,
+      })),
+      updatedAt: at,
+      failed,
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}

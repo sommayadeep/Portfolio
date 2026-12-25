@@ -3,3 +3,8 @@ node_modules
 out
 .env*
 !.env.example
+._*
+.DS_Store
+*.tsbuildinfo
+test-results
+.vercel

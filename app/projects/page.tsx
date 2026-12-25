@@ -1,3 +1,20 @@
-import Link from 'next/link'; import ProjectsCarousel from '../components/ProjectsCarousel';
-export const metadata={title:'Projects | Sommayadeep Saha',description:'Engineering projects by Sommayadeep Saha across full-stack development, AI/ML and blockchain.'};
-export default function ProjectsPage(){return <main className="wrap directory"><Link className="brand" href="/">Sommayadeep Saha</Link><div className="sectionhead"><span className="eyebrow">PROJECT DIRECTORY</span><Link className="mono" href="/">Back home ↗</Link></div><h1>Engineering projects</h1><p className="lede">A live directory of public work from GitHub. Browse source, deployments and implementation evidence.</p><ProjectsCarousel/></main>}
+import Directory from "../components/Directory";
+import { catalog } from "../../lib/github";
+import { seo } from "../../lib/seo";
+export const dynamic = "force-dynamic";
+export const metadata = seo(
+  "/projects",
+  "Projects | Sommayadeep Saha",
+  "Browse public software projects by language, technology and live demo availability.",
+);
+export default async function Projects() {
+  const { projects, at, failed } = await catalog();
+  return (
+    <section>
+      <h1>Engineering projects</h1>
+      {failed && <p>GitHub unavailable. Showing saved or curated work.</p>}
+      {at && <p>Synced {at}</p>}
+      <Directory rows={projects} />
+    </section>
+  );
+}
